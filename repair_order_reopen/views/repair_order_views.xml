@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+  <record id="view_repair_order_form" model="ir.ui.view">
+    <field name="model">repair.order</field>
+    <field name="inherit_id" ref="repair.view_repair_order_form" />
+    <field name="arch" type="xml">
+      <button name="action_repair_cancel_draft" position="before">
+        <button
+          name="action_repair_reopen"
+          string="Reopen Repair"
+          type="object"
+          invisible="state != 'done'"
+          groups="repair_order_reopen.group_repair_order_reopen"
+          confirm="The repair order will go back to 'Under Repair' so that it can be corrected. Remember to end the repair again afterwards. Do you want to continue?"
+        />
+        <field name="is_reopened" invisible="1" />
+      </button>
+      <xpath
+        expr="//field[@name='move_ids']/list/field[@name='repair_line_type']"
+        position="attributes"
+      >
+        <attribute name="readonly">state == 'done'</attribute>
+      </xpath>
+      <xpath
+        expr="//page[@name='page_miscellaneous']//field[@name='picking_type_id']"
+        position="attributes"
+      >
+        <attribute
+          name="readonly"
+        >state in ('done', 'cancel') or is_reopened</attribute>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_repair_order_form_filter" model="ir.ui.view">
+    <field name="model">repair.order</field>
+    <field name="inherit_id" ref="repair.view_repair_order_form_filter" />
+    <field name="arch" type="xml">
+      <filter name="filter_done" position="after">
+        <filter
+          string="Reopened"
+          name="filter_reopened"
+          domain="[('is_reopened', '=', True)]"
+        />
+      </filter>
+    </field>
+  </record>
+</odoo>

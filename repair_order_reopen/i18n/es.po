@@ -1,0 +1,62 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* repair_order_reopen
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 11:00+0000\n"
+"PO-Revision-Date: 2026-12-21 11:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: repair_order_reopen
+#. odoo-python
+#: code:addons/repair_order_reopen/models/repair_order.py:0
+#, python-format
+msgid "Only repaired repair orders can be reopened: %s"
+msgstr "Solo se pueden reabrir órdenes de reparación reparadas: %s"
+
+#. module: repair_order_reopen
+#: model_terms:ir.ui.view,arch_db:repair_order_reopen.view_repair_order_form
+msgid "Reopen Repair"
+msgstr "Reabrir reparación"
+
+#. module: repair_order_reopen
+#: model:res.groups,name:repair_order_reopen.group_repair_order_reopen
+msgid "Reopen repaired repair orders"
+msgstr "Reabrir órdenes de reparación reparadas"
+
+#. module: repair_order_reopen
+#: model:ir.model.fields,field_description:repair_order_reopen.field_repair_order__is_reopened
+#: model_terms:ir.ui.view,arch_db:repair_order_reopen.view_repair_order_form_filter
+msgid "Reopened"
+msgstr "Reabierta"
+
+#. module: repair_order_reopen
+#: model:ir.model,name:repair_order_reopen.model_repair_order
+msgid "Repair Order"
+msgstr "Orden de reparación"
+
+#. module: repair_order_reopen
+#. odoo-python
+#: code:addons/repair_order_reopen/models/repair_order.py:0
+#, python-format
+msgid "The repair order %s cannot be reopened because its parts are already invoiced. Delete the draft invoice or create a credit note first."
+msgstr "La orden de reparación %s no se puede reabrir porque sus piezas ya están facturadas. Elimine antes la factura en borrador o cree una factura rectificativa."
+
+#. module: repair_order_reopen
+#: model:ir.model.fields,help:repair_order_reopen.field_repair_order__is_reopened
+msgid "The repair order was reopened after being repaired."
+msgstr "La orden de reparación se reabrió después de haber sido reparada."
+
+#. module: repair_order_reopen
+#: model_terms:ir.ui.view,arch_db:repair_order_reopen.view_repair_order_form
+msgid "The repair order will go back to 'Under Repair' so that it can be corrected. Remember to end the repair again afterwards. Do you want to continue?"
+msgstr "La orden de reparación volverá a 'En reparación' para poder corregirla. Recuerde finalizar de nuevo la reparación después. ¿Desea continuar?"
